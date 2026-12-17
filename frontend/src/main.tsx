@@ -6,9 +6,11 @@ import './style.css'
 import { Header } from './components/Header'
 import { LandingPage } from './pages/LandingPage'
 import { AccountPage } from './pages/AccountPage'
+import { SignedInPage } from './pages/SignedInPage'
 
 const path = window.location.pathname.replace(/\/$/, '')
 const accountPage = path === '/login' || path === '/register'
 createRoot(document.getElementById('root')!).render(
-  accountPage ? <AccountPage initialRegistering={path === '/register'} /> : <><Header /><LandingPage /></>,
+  accountPage ? <AccountPage initialRegistering={path === '/register'} />
+    : path === '/expenses' ? <SignedInPage /> : <><Header /><LandingPage /></>,
 )

@@ -112,6 +112,7 @@ article p { color: var(--muted); max-width: 330px; }
 .account-form input { min-width: 0; width: 100%; font-weight: 400; background: var(--paper); padding: 11px; border: 1px solid var(--muted); border-radius: 4px; }
 .account-form .primary { margin: 4px 0 0; border: 1px solid var(--ink); }
 .account-form button:disabled { opacity: .65; }
+.signup-confirmation { margin-block: 20px; padding: 14px 16px; border-left: 4px solid var(--ink); background: var(--cyan, #10e0e0); }
 .account-switch a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .account-form [role="alert"] { padding-left: 10px; border-left: 4px solid var(--pink); }
 @media (width > 720px) {
