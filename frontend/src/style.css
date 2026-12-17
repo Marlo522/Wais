@@ -112,7 +112,113 @@ article p { color: var(--muted); max-width: 330px; }
 .account-form input { min-width: 0; width: 100%; font-weight: 400; background: var(--paper); padding: 11px; border: 1px solid var(--muted); border-radius: 4px; }
 .account-form .primary { margin: 4px 0 0; border: 1px solid var(--ink); }
 .account-form button:disabled { opacity: .65; }
-.signup-confirmation { margin-block: 20px; padding: 14px 16px; border-left: 4px solid var(--ink); background: var(--cyan, #10e0e0); }
+.signup-success h1 { font-size: clamp(34px, 3.8vw, 52px); line-height: 1.02; overflow-wrap: anywhere; }
+.signup-success .accent-dot { color: var(--pink); }
+.signup-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 11px; margin-bottom: 14px;
+  background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em;
+}
+.signup-badge-dot { width: 8px; height: 8px; background: var(--pink); border: 1px solid var(--ink); border-radius: 2px; }
+.signup-slip {
+  position: relative;
+  margin-block: 22px 24px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.signup-slip-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 58px 10px 18px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 4px 4px 0 0;
+  font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .1em;
+}
+.signup-slip-head strong { font-family: 'DM Sans', sans-serif; font-size: 18px; letter-spacing: -.08em; }
+.signup-slip-head em { color: var(--cyan); font-style: normal; font-weight: 700; font-family: 'DM Sans', sans-serif; font-size: 18px; }
+.signup-stamp {
+  position: absolute; top: -20px; right: -12px;
+  width: 58px; height: 58px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: var(--yellow); color: var(--ink);
+  border: 2px solid var(--ink); outline: 3px solid var(--yellow); border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: 'Space Mono', monospace; font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
+  transform: rotate(11deg);
+}
+.signup-slip-meta { margin: 0; padding: 16px 18px 14px; display: grid; gap: 10px; }
+.signup-meta-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding-bottom: 9px; border-bottom: 1px dashed var(--line-light);
+}
+.signup-meta-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.signup-meta-row dt { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--muted); flex-shrink: 0; }
+.signup-meta-row dd { margin: 0; font-weight: 700; font-size: 14px; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.signup-meta-row dd.signup-email { font-family: 'Space Mono', monospace; font-size: 12.5px; font-weight: 400; }
+.signup-status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px;
+  background: color-mix(in srgb, var(--cyan) 32%, white);
+  border: 1px solid var(--ink); border-radius: 999px;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+}
+.signup-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.signup-slip-divider {
+  display: flex; align-items: center; justify-content: center;
+  margin: 4px 18px 0; border-top: 1.5px dashed var(--muted);
+}
+.signup-slip-divider span {
+  transform: translateY(-55%);
+  background: #fff; padding: 0 10px;
+  font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--muted);
+}
+.signup-steps {
+  list-style: none; margin: 0; padding: 6px 18px 18px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.signup-steps li {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 10px;
+  background: var(--paper); border: 1px solid var(--line-light); border-radius: 4px;
+  font-size: 12.5px; line-height: 1.35; font-weight: 700;
+}
+.signup-step-num {
+  display: inline-grid; place-items: center;
+  width: 24px; height: 22px;
+  border: 1px solid var(--ink); border-radius: 3px;
+  font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+  background: var(--cyan); color: var(--ink);
+}
+.signup-steps li:nth-child(2) .signup-step-num { background: var(--pink); }
+.signup-steps li:nth-child(3) .signup-step-num { background: var(--yellow); }
+.signup-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.account-form .signup-cta {
+  width: 100%; margin: 0; padding: 15px 22px;
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.account-form .signup-cta:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.account-form .signup-cta:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .signup-success .signup-slip { animation: slip-enter .42s cubic-bezier(.22, 1, .36, 1) both; }
+  .signup-success .signup-stamp { animation: stamp-land .45s cubic-bezier(.22, 1.35, .36, 1) .16s both; }
+  @keyframes slip-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes stamp-land {
+    from { opacity: 0; transform: scale(1.45) rotate(22deg); }
+    to { opacity: 1; transform: scale(1) rotate(11deg); }
+  }
+}
+@media (max-width: 520px) {
+  .signup-steps { grid-template-columns: 1fr; }
+  .signup-steps li { flex-direction: row; align-items: center; gap: 10px; }
+  .signup-stamp { right: -6px; width: 52px; height: 52px; }
+}
 .account-switch a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .account-form [role="alert"] { padding-left: 10px; border-left: 4px solid var(--pink); }
 @media (width > 720px) {

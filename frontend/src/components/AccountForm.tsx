@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { SignupSuccess, type CreatedAccount } from './SignupSuccess'
 
 export function AccountForm({ registering }: { registering: boolean }) {
   const [pending, setPending] = useState(false)
-  const [accountCreated, setAccountCreated] = useState(false)
+  const [createdAccount, setCreatedAccount] = useState<CreatedAccount | null>(null)
   const [error, setError] = useState('')
   const activeRequest = useRef<AbortController | null>(null)
   useEffect(() => () => activeRequest.current?.abort(), [])
@@ -17,17 +18,17 @@ export function AccountForm({ registering }: { registering: boolean }) {
     const controller = new AbortController()
     activeRequest.current = controller
     try {
+      const email = String(fields.get('email')).trim()
+      const firstName = registering ? String(fields.get('firstName')).trim() : ''
+      const lastName = registering ? String(fields.get('lastName')).trim() : ''
       const response = await fetch(registering ? '/api/auth/register' : '/api/auth/login', {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          email: String(fields.get('email')).trim(),
+          email,
           password: fields.get('password'),
-          ...(registering ? {
-            firstName: String(fields.get('firstName')).trim(),
-            lastName: String(fields.get('lastName')).trim(),
-          } : {}),
+          ...(registering ? { firstName, lastName } : {}),
         }),
       })
       if (response.status === 401) setError('Check your email and password and try again.')
@@ -40,7 +41,7 @@ export function AccountForm({ registering }: { registering: boolean }) {
       else if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
         setError('The account service is unavailable. Please try again later.')
       } else if (registering) {
-        setAccountCreated(true)
+        setCreatedAccount({ firstName, lastName, email })
       } else {
         window.location.assign('/expenses')
       }
@@ -52,14 +53,8 @@ export function AccountForm({ registering }: { registering: boolean }) {
     }
   }
 
-  if (accountCreated) {
-    return (
-      <section className="account-form" aria-labelledby="form-title">
-        <h1 id="form-title">Account created</h1>
-        <p className="signup-confirmation" role="status">Your Wais account is ready.</p>
-        <a className="primary" href="/login">Continue to login</a>
-      </section>
-    )
+  if (createdAccount) {
+    return <SignupSuccess account={createdAccount} />
   }
 
   return (
