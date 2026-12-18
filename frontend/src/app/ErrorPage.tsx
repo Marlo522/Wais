@@ -1,4 +1,4 @@
-import { PageLayout } from '../components/PageLayout'
+import { PageLayout } from '../shared/ui/PageLayout'
 import { useEffect } from 'react'
 import { ArrowRight, FileQuestion, RefreshCw } from 'lucide-react'
 

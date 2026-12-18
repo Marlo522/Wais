@@ -1,9 +1,8 @@
 import { LogOut } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { SuccessBanner } from '../components/SuccessBanner'
-import { authPost } from '../authPost'
-
-export type Profile = { firstName: string, lastName: string, email: string, displayName: string }
+import { SuccessBanner } from '../../shared/ui/SuccessBanner'
+import { authPost } from '../../shared/api/authPost'
+import type { Profile } from './profile'
 
 export function ProfilePage({ profile, logout }: { profile: Profile, logout: () => void }) {
   const [busy, setBusy] = useState(false)

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
-import { Features } from '../components/Features'
-import { Receipt } from '../components/Receipt'
+import { Features } from './Features'
+import { Receipt } from './Receipt'
 
 export function LandingPage() {
   return (

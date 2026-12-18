@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { authPost } from '../authPost'
-import { manilaToday, pesos, type Expense } from '../expenses'
+import { authPost } from '../../shared/api/authPost'
+import { manilaToday, pesos, type Expense } from './expenses'
 import { ExpenseDialog } from './ExpenseDialog'
 
 export function AddExpense({ names, expense, close, saved }: { names: string[], expense?: Expense, close: () => void, saved: (notice: string) => void }) {

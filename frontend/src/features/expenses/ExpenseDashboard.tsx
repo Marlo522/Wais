@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useResource } from '../hooks/useResource'
-import { displayDate, periodQuery, periods, pesos, type Period, type Summary } from '../expenses'
-import { LoadState } from './LoadState'
+import { useResource } from '../../shared/api/useResource'
+import { displayDate, periodQuery, periods, pesos, type Period, type Summary } from './expenses'
+import { LoadState } from '../../shared/ui/LoadState'
 
 export function ExpenseDashboard({ revision }: { revision: number }) {
   const [period, setPeriod] = useState<Period>('This month')

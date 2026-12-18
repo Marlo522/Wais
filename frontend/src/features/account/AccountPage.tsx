@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { AccountForm } from '../components/AccountForm'
-import { AccountPoster } from '../components/AccountPoster'
-import { PageLayout } from '../components/PageLayout'
+import { AccountForm } from './AccountForm'
+import { AccountPoster } from './AccountPoster'
+import { PageLayout } from '../../shared/ui/PageLayout'
 
 export function AccountPage({ registering }: { registering: boolean }) {
   useEffect(() => {

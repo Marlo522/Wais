@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SignupSuccess, type CreatedAccount } from './SignupSuccess'
-import { authPost } from '../authPost'
+import { authPost } from '../../shared/api/authPost'
 
 const passwordHelp = 'Use 8 to 128 characters with at least one uppercase letter, one lowercase letter, one number, and one special character (such as ! or #).'
 const passwordPattern = String.raw`(?=[\s\S]*\p{Lu})(?=[\s\S]*\p{Ll})(?=[\s\S]*\p{Nd})(?=[\s\S]*[\p{P}\p{S}])[\s\S]{8,128}`

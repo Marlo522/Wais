@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
-import { authPost } from '../authPost'
-import { displayDate, pesos, type Expense, type Summary } from '../expenses'
-import { useResource } from '../hooks/useResource'
-import { AddExpense } from '../components/AddExpense'
-import { ExpenseDialog } from '../components/ExpenseDialog'
-import { LoadState } from '../components/LoadState'
+import { authPost } from '../../shared/api/authPost'
+import { displayDate, pesos, type Expense, type Summary } from './expenses'
+import { useResource } from '../../shared/api/useResource'
+import { AddExpense } from './AddExpense'
+import { ExpenseDialog } from './ExpenseDialog'
+import { LoadState } from '../../shared/ui/LoadState'
 
 export function ExpensesPage({ revision, names, catalogReady, changed }: { revision: number, names: string[], catalogReady: boolean, changed: (notice: string) => void }) {
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [category, setCategory] = useState('')

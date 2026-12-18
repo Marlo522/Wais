@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Profile } from '../pages/ProfilePage'
+import type { Profile } from './profile'
 
 type Session = { state: 'loading' | 'guest' | 'error' } | { state: 'authenticated', profile: Profile }
 
