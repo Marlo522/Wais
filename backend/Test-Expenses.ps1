@@ -16,6 +16,8 @@ function Migrate($database) {
     if ($LASTEXITCODE -ne 0) { throw 'Migration failed.' }
     & (PgTool 'psql') -X -q -d $database -f (Join-Path $PSScriptRoot 'Migrations/002_archive_expenses.sql')
     if ($LASTEXITCODE -ne 0) { throw 'Archive migration failed.' }
+    & (PgTool 'psql') -X -q -d $database -f (Join-Path $PSScriptRoot 'Migrations/003_session_version.sql')
+    if ($LASTEXITCODE -ne 0) { throw 'Session version migration failed.' }
 }
 # All writes target newly created databases. libpq supplies credentials via PG* or pgpass.
 $tag = [guid]::NewGuid().ToString('N')
