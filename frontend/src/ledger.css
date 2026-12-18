@@ -1,0 +1,87 @@
+.ledger-app { --cyan: #12e0e0; --paper: #fffcf5; --rule: #d9d5cb; min-height: 100dvh; color: var(--ink); background: var(--paper); }
+.ledger-wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+.ledger-heading, .recent-list li, .breakdown li > div:first-child, .dialog-actions { display: flex; align-items: center; gap: 16px; }
+
+
+
+.main-action, .secondary-action { border-radius: 4px; padding: 10px 16px; font-weight: 700; font-size: 16px; }
+
+
+.secondary-action { border: 1px solid #bcb7ae; padding-block: 9px; }
+.main-action { background: var(--cyan); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; }
+.main-action:hover { background: #28eeee; }
+.ledger-app button:disabled { opacity: .6; cursor: wait; }
+main.ledger-wrap { padding-block: 36px 64px; }
+.ledger-heading, .recent-list li, .breakdown li > div:first-child { justify-content: space-between; }
+.page-heading { margin-bottom: 32px; }
+.ledger-app h1 { font-size: clamp(38px, 5vw, 56px); line-height: 1.15; letter-spacing: -.045em; margin: 0; overflow-wrap: anywhere; }
+.page-heading p { margin-top: 10px; font-size: 18px; }
+.page-heading button { flex: none; padding: 14px 28px; }
+.spending-card { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; background: var(--ink); color: white; border-radius: 8px; padding: 32px; gap: 40px; }
+.spending-card h2 { font-size: 16px; letter-spacing: 0; font-weight: 400; }
+.period-options { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+.period-options button { border: 1px solid #736e70; border-radius: 4px; padding: 9px 14px; }
+.period-options [aria-pressed=true] { background: var(--cyan); color: var(--ink); }
+.big-money { display: block; color: var(--cyan); font-size: clamp(44px, 6vw, 72px); letter-spacing: -.045em; line-height: 1.25; margin-top: 18px; overflow-wrap: anywhere; }
+.breakdown { min-width: 0; }
+.breakdown li + li { margin-top: 12px; }
+.breakdown li { font-size: 16px; overflow-wrap: anywhere; }
+.bar-track { height: 6px; background: #494547; margin-top: 5px; }
+.bar-track span { display: block; height: 100%; background: var(--cyan); }
+.recent { margin-top: 34px; }
+.breakdown b { font-weight: 400; }
+.ledger-app h2:not(.spending-card h2) { font-size: clamp(24px, 3vw, 28px); letter-spacing: -.025em; }
+.text-action { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 2px; }
+.recent-list li { align-items: flex-start; padding: 14px 0; line-height: 20px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.recent-list small { display: block; font-size: 14px; color: var(--muted); }
+.recent > p, .ledger-empty { padding-block: 20px; }
+.filter-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) auto; align-items: end; gap: 16px; }
+.filter-row .text-action { min-height: 44px; }
+.ledger-app label, .expense-dialog fieldset { display: grid; gap: 6px; min-width: 0; }
+.ledger-app label { font-weight: 700; font-size: 14px; }
+.ledger-app input, .ledger-app select { width: 100%; min-width: 0; padding: 10px; min-height: 44px; border-radius: 4px; border: 1px solid #a9a59c; background: #fff; font-weight: 400; color: var(--ink); }
+.filtered-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; padding: 20px 0; margin: 16px 0; border-block: 1px solid var(--rule); }
+.filtered-summary span:first-child b { font-size: 22px; } .filtered-summary b { margin-left: 4px; }
+.ledger-scroll { position: relative; overflow-x: auto; } .ledger-scroll table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; }
+.ledger-scroll td, .ledger-scroll th { padding: 14px 10px; border-bottom: 1px solid var(--rule); }
+.ledger-scroll td { overflow-wrap: anywhere; } .ledger-scroll td:first-child, .ledger-scroll .amount { white-space: nowrap; }
+.ledger-scroll th { font-size: 13px; color: var(--muted); } .ledger-scroll .amount { text-align: right; font-variant-numeric: tabular-nums; }
+.delete-action { padding: 8px; } .expense-dialog { margin: auto; width: min(440px, calc(100% - 32px)); max-height: 90dvh; overflow: auto; padding: 28px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 8px; }
+.expense-dialog::backdrop { background: rgb(35 31 32 / .55); }
+.expense-dialog fieldset { gap: 14px; } .expense-dialog h2 { margin-bottom: 18px; }
+.dialog-actions { justify-content: flex-end; margin-top: 14px; }
+.success-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; margin-bottom: 16px; border: 1px solid #97cbb5; border-left: 4px solid #237452; border-radius: 4px; background: #edf8f1; color: #18533a; font-weight: 700; }
+.success-banner svg { flex: none; }
+.profile-page .success-banner { margin: 0; } .ledger-app [role=alert] { padding-block: 8px; }
+@media (max-width: 720px) {
+  .ledger-wrap { width: calc(100% - 32px); }
+
+
+
+
+
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .spending-card, .filter-row { grid-template-columns: minmax(0,1fr); }
+  .breakdown { padding: 20px 0 0; border: 0; border-top: 1px solid #514d4f; }
+  .spending-card { padding: 20px; gap: 20px; }
+  .recent .ledger-heading { gap: 8px; }
+}
+
+.expense-views { display: inline-flex; margin-bottom: 20px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.expense-views button { padding: 8px 14px; font-size: 14px; font-weight: 700; }
+.expense-views button[aria-pressed=true] { background: var(--ink); color: white; }
+.row-actions { display: flex; justify-content: flex-end; }
+
+.profile-page { max-width: 640px; margin-inline: auto; }
+.profile-page form { border-block: 1px solid var(--rule); padding-block: 24px; margin-block: 24px; }
+.profile-page fieldset, .password-fields { display: grid; gap: 16px; min-width: 0; }
+.profile-page legend { margin-bottom: 16px; font-weight: 700; font-size: 20px; }
+.profile-names { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 16px; }
+.profile-page summary { cursor: pointer; font-weight: 700; padding-block: 8px; }
+.password-fields p { color: var(--muted); font-size: 14px; }
+.profile-page .main-action { justify-self: start; }
+
+.error-code { display: inline-flex; align-items: center; gap: 6px; }
+.route-error { display: grid; justify-items: start; align-content: center; gap: 18px; min-height: 60vh; }
+.error-code { font-weight: 700; }
