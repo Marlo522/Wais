@@ -3,20 +3,26 @@
 ### API is running
 GET {{baseUrl}}/api/health
 
-### PostgreSQL accepts the configured credentials
+### PostgreSQL can read the mapped tables and columns
 GET {{baseUrl}}/api/health/database
 
 ### Development OpenAPI document
 GET {{baseUrl}}/openapi/v1.json
 
+### Fetch a token with the client's cookie jar enabled. Run again after login.
+# @name csrf
+GET {{baseUrl}}/api/auth/csrf
+
 ### Register
 POST {{baseUrl}}/api/auth/register
+X-CSRF-Token: {{csrf.response.body.$.requestToken}}
 Content-Type: application/json
 
-{"firstName":"Alex","lastName":"Reyes","email":"alex@example.test","password":"{{password}}"}
+{"firstName":"Alex","lastName":"Reyes","email":"alex@example.test","password":"{{password}}","confirmPassword":"{{password}}"}
 
 ### Log in (set the password variable in your HTTP client)
 POST {{baseUrl}}/api/auth/login
+X-CSRF-Token: {{csrf.response.body.$.requestToken}}
 Content-Type: application/json
 
 {"email":"alex@example.test","password":"{{password}}"}
@@ -24,5 +30,19 @@ Content-Type: application/json
 ### Current session
 GET {{baseUrl}}/api/me
 
+### Personal category suggestions
+GET {{baseUrl}}/api/categories
+
+### Save an expense (fetch a fresh CSRF token after login)
+POST {{baseUrl}}/api/expenses
+X-CSRF-Token: {{csrf.response.body.$.requestToken}}
+Content-Type: application/json
+
+{"expenseDate":"2026-06-02","description":"Monthly membership","categoryName":"Gym","amount":"20.50"}
+
+### June expenses and matching totals
+GET {{baseUrl}}/api/expenses?month=2026-06
+
 ### Sign out
 POST {{baseUrl}}/api/auth/logout
+X-CSRF-Token: {{csrf.response.body.$.requestToken}}
