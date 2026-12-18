@@ -1,9 +1,10 @@
-using System.Security.Claims;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Wais.Api.Dtos;
+using Wais.Api.Extensions;
 using Wais.Api.Services;
 
 namespace Wais.Api.Controllers;
@@ -12,7 +13,18 @@ namespace Wais.Api.Controllers;
 [Route("api/auth")]
 public sealed class AuthController(IAuthService accounts) : ControllerBase
 {
+    [HttpGet("csrf")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    [ProducesResponseType<CsrfTokenResponse>(StatusCodes.Status200OK)]
+    public CsrfTokenResponse Csrf([FromServices] IAntiforgery antiforgery) =>
+        new(antiforgery.GetAndStoreTokens(HttpContext).RequestToken!);
+
     [HttpPost("register")]
+    [EnableRateLimiting(AuthRateLimitingExtensions.PolicyName)]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Register(RegisterRequest request, CancellationToken token)
     {
         if (!await accounts.RegisterAsync(request, token))
@@ -21,28 +33,26 @@ public sealed class AuthController(IAuthService accounts) : ControllerBase
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting(AuthRateLimitingExtensions.PolicyName)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
     public async Task<IActionResult> Login(LoginRequest request, CancellationToken token)
     {
         var user = await accounts.AuthenticateAsync(request, token);
         if (user is null)
             return Unauthorized();
 
-        var identity = new ClaimsIdentity(
-        [
-            new Claim(ClaimTypes.NameIdentifier, user.Id),
-            new Claim(ClaimTypes.Name, $"{user.FirstName} {user.LastName}"),
-            new Claim(ClaimTypes.Role, "User")
-        ], CookieAuthenticationDefaults.AuthenticationScheme);
-        await HttpContext.SignInAsync(new ClaimsPrincipal(identity));
+        await HttpContext.SignInUserAsync(user);
         return NoContent();
     }
 
-    [Authorize(Roles = "User")]
-    [HttpGet("/api/me")]
-    public IActionResult Me() => Ok(new { displayName = User.Identity!.Name });
-
     [Authorize]
     [HttpPost("logout")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Logout()
     {
         await HttpContext.SignOutAsync();

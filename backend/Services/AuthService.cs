@@ -29,7 +29,11 @@ public sealed class AuthService(AppDb db, IPasswordHasher<AppUser> hasher) : IAu
             return true;
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException
-            { SqlState: PostgresErrorCodes.UniqueViolation } && ex.Entries.Any(e => e.Entity == user))
+            {
+                SqlState: PostgresErrorCodes.UniqueViolation,
+                TableName: "AspNetUsers",
+                ConstraintName: "AspNetUsers_NormalizedEmail_key" or "IX_AspNetUsers_NormalizedEmail"
+            })
         {
             return false;
         }
