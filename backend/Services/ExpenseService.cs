@@ -58,7 +58,7 @@ public sealed class ExpenseService(AppDb db) : IExpenseService
         return new(ToResponse(expense));
     }
 
-    public async Task<ExpensesResponse> ListAsync(string owner, DateOnly? month, int? categoryId, DateOnly? from, DateOnly? to, string? categoryName, int? limit, bool archived, CancellationToken token)
+    public async Task<ExpensesResponse> ListAsync(string owner, DateOnly? month, int? categoryId, DateOnly? from, DateOnly? to, string? categoryName, ExpenseListOptions options, bool archived, CancellationToken token)
     {
         var query = db.Expenses.AsNoTracking().Where(e => e.UserId == owner && e.Archived == archived);
         if (month is { } start)
@@ -72,14 +72,25 @@ public sealed class ExpenseService(AppDb db) : IExpenseService
             query = query.Where(e => e.Category!.Name.ToLower() == categoryName.ToLower());
         if (categoryId.HasValue)
             query = query.Where(e => e.CategoryId == categoryId.Value);
-        query = query.Include(e => e.Category).OrderByDescending(e => e.ExpenseDate)
-            .ThenByDescending(e => e.Id);
-        if (limit.HasValue) query = query.Take(limit.Value);
-        var rows = await query.ToListAsync(token);
-        if (archived) return new(rows.Select(ToResponse).ToArray(), "0.00", []);
-        var subtotals = rows.GroupBy(e => e.CategoryId).OrderByDescending(group => group.Sum(e => e.Amount)).Select(group =>
-            new CategorySubtotal(new(group.Key, group.First().Category!.Name), Money(group.Sum(e => e.Amount))));
-        return new(rows.Select(ToResponse).ToArray(), Money(rows.Sum(e => e.Amount)), subtotals.ToArray());
+        // Keep the page and its full-period aggregates on the same database snapshot.
+        await using var snapshot = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, token);
+        List<Expense> rows = [];
+        if (options.View != ExpenseView.Summary)
+            rows = await query.Include(e => e.Category).OrderByDescending(e => e.ExpenseDate)
+                .ThenByDescending(e => e.Id).Skip(options.Offset).Take(options.Limit + 1).ToListAsync(token);
+
+        decimal total = 0;
+        CategorySubtotal[] subtotals = [];
+        if (!archived && options.View != ExpenseView.Rows)
+        {
+            total = await query.SumAsync(e => e.Amount, token);
+            var groups = await query.GroupBy(e => new { e.CategoryId, e.Category!.Name })
+                .Select(g => new { g.Key.CategoryId, g.Key.Name, Amount = g.Sum(e => e.Amount) })
+                .OrderByDescending(g => g.Amount).ThenBy(g => g.CategoryId).ToArrayAsync(token);
+            subtotals = groups.Select(g => new CategorySubtotal(new(g.CategoryId, g.Name), Money(g.Amount))).ToArray();
+        }
+        await snapshot.CommitAsync(token);
+        return new(rows.Take(options.Limit).Select(ToResponse).ToArray(), Money(total), subtotals, rows.Count > options.Limit);
     }
 
     public Task<int> SetArchivedAsync(string owner, int id, bool archived, CancellationToken token) =>

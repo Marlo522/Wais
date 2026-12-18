@@ -5,8 +5,8 @@ import { LoadState } from './LoadState'
 
 export function ExpenseDashboard({ revision }: { revision: number }) {
   const [period, setPeriod] = useState<Period>('This month')
-  const summary = useResource<Summary>('/api/expenses?' + periodQuery(period), revision)
-  const recent = useResource<Summary>('/api/expenses?limit=5', revision)
+  const summary = useResource<Summary>('/api/expenses?view=summary&' + periodQuery(period), revision)
+  const recent = useResource<Summary>('/api/expenses?view=rows&limit=5', revision)
   const label = period.toLowerCase()
   return <>
     <section className="spending-card" aria-label="Spending summary">

@@ -24,6 +24,13 @@ export function ExpensesPage({ revision, names, catalogReady, changed }: { revis
   if (category) filters.set('categoryName', category)
   const hasFilters = filters.size > 0
   if (archived) filters.set('archived', 'true')
+  const pageSize = 25
+  const pageKey = JSON.stringify([filters.toString(), revision])
+  const [pagination, setPagination] = useState({ key: pageKey, index: 0 })
+  if (pagination.key !== pageKey) setPagination({ key: pageKey, index: 0 })
+  const page = pagination.key === pageKey ? pagination.index : 0
+  filters.set('limit', String(pageSize))
+  filters.set('offset', String(page * pageSize))
   const list = useResource<Summary>('/api/expenses?' + filters, revision)
   function selectMonth(value: string) {
     setMonth(value)
@@ -72,7 +79,12 @@ export function ExpensesPage({ revision, names, catalogReady, changed }: { revis
           <td>{archived ? <button className="text-action" aria-label={'Restore ' + e.description} onClick={() => { setError(''); setSelected(e) }}>Restore</button> : <div className="row-actions">
             <button disabled={!catalogReady} className="delete-action" aria-label={'Edit ' + e.description} onClick={() => setEditing(e)}><Pencil size={16} /></button>
             <button aria-label={'Delete ' + e.description} className="delete-action" onClick={() => { setError(''); setSelected(e) }}><Trash2 size={16} /></button></div>}</td>
-        </tr>)}</tbody></table></div> : <p className="ledger-empty">{hasFilters ? 'No expenses match these filters. Try clearing the filters.' : archived ? 'No deleted expenses.' : 'Add your first expense.'}</p>}
+        </tr>)}</tbody></table></div> : <p className="ledger-empty">{page > 0 ? 'No expenses on this page.' : hasFilters ? 'No expenses match these filters. Try clearing the filters.' : archived ? 'No deleted expenses.' : 'Add your first expense.'}</p>}
+        {(page > 0 || list.data.hasMore) && <nav aria-label="Expense pages">
+          <button className="text-action" disabled={page === 0} onClick={() => setPagination({ key: pageKey, index: page - 1 })}>Previous</button>
+          <span aria-live="polite"> Page {page + 1} </span>
+          <button className="text-action" disabled={!list.data.hasMore} onClick={() => setPagination({ key: pageKey, index: page + 1 })}>Next</button>
+        </nav>}
       </>}
     </div>
     {editing && <AddExpense names={names} expense={editing} close={() => setEditing(undefined)} saved={message => { setEditing(undefined); changed(message) }} />}

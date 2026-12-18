@@ -46,4 +46,13 @@ public sealed class PesoAmountConverter : JsonConverter<decimal?>
 public sealed record CategoryResponse(int Id, string Name);
 public sealed record ExpenseResponse(int Id, DateOnly ExpenseDate, string Description, CategoryResponse Category, string Amount);
 public sealed record CategorySubtotal(CategoryResponse Category, string Amount);
-public sealed record ExpensesResponse(IReadOnlyList<ExpenseResponse> Expenses, string Total, IReadOnlyList<CategorySubtotal> Subtotals);
+public enum ExpenseView { Ledger, Summary, Rows }
+
+public sealed class ExpenseListOptions
+{
+    [Range(1, 100)] public int Limit { get; init; } = 25;
+    [Range(0, int.MaxValue)] public int Offset { get; init; }
+    public ExpenseView View { get; init; }
+}
+
+public sealed record ExpensesResponse(IReadOnlyList<ExpenseResponse> Expenses, string Total, IReadOnlyList<CategorySubtotal> Subtotals, bool HasMore);

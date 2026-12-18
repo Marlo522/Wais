@@ -42,7 +42,7 @@ public sealed class ExpensesController(IExpenseService service) : ControllerBase
     [HttpGet]
     [ProducesResponseType<ExpensesResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> Get(string? month, int? categoryId, DateOnly? from, DateOnly? to, string? categoryName, int? limit, bool archived, CancellationToken token)
+    public async Task<IActionResult> Get(string? month, int? categoryId, DateOnly? from, DateOnly? to, string? categoryName, [FromQuery] ExpenseListOptions options, bool archived, CancellationToken token)
     {
         DateOnly? start = null;
         if (month is not null)
@@ -59,7 +59,6 @@ public sealed class ExpensesController(IExpenseService service) : ControllerBase
             ModelState.AddModelError(nameof(to), "To date must be on or after From date.");
             return ValidationProblem(ModelState);
         }
-        if (limit is <= 0) return BadRequest("Limit must be positive.");
-        return Ok(await service.ListAsync(Owner, start, categoryId, from, to, categoryName, limit, archived, token));
+        return Ok(await service.ListAsync(Owner, start, categoryId, from, to, categoryName, options, archived, token));
     }
 }

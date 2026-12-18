@@ -3,7 +3,7 @@ export function isCatalog(value: unknown): value is Category[] {
   return Array.isArray(value) && value.every(c => c && typeof c.id === 'number' && typeof c.name === 'string')
 }
 export type Expense = { id: number, expenseDate: string, description: string, category: Category, amount: string }
-export type Summary = { expenses: Expense[], total: string, subtotals: { category: Category, amount: string }[] }
+export type Summary = { expenses: Expense[], total: string, subtotals: { category: Category, amount: string }[], hasMore: boolean }
 export const periods = ['Today', 'This week', 'This month', 'This year'] as const
 export type Period = typeof periods[number]
 
