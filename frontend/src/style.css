@@ -272,6 +272,10 @@ article p { color: var(--muted); max-width: 330px; }
 .sidebar nav svg { flex: none; }
 .sidebar nav a:hover { background: #373334; }
 .sidebar nav a[aria-current] { color: var(--ink); background: var(--cyan); }
+.sidebar nav a[href="/register"] { color: var(--ink); background: var(--yellow); }
+.sidebar nav a[href="/register"]:hover { background: color-mix(in srgb, var(--yellow) 80%, white); }
+.sidebar nav a[href="/register"]:focus-visible { outline-color: var(--paper); }
+.sidebar nav a[href="/register"][aria-current] { box-shadow: inset 4px 0 var(--ink), inset 6px 0 var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
 .page-column { display: flex; flex-direction: column; min-width: 0; }
 .site-footer { margin-top: auto; padding: 16px 6%; border-top: 1px solid var(--line-light); color: var(--muted); }
 @media (max-width: 960px) {
