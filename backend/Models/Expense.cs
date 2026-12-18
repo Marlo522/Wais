@@ -14,5 +14,6 @@ public sealed class Expense
     public Category? Category { get; set; }
     [Column("expense_date")] public DateOnly ExpenseDate { get; set; }
     [Column("description"), MaxLength(200)] public required string Description { get; set; }
+    [Column("archived")] public bool Archived { get; set; }
     [Column("amount"), Precision(18, 2)] public decimal Amount { get; set; }
 }
