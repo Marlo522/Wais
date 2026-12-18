@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 namespace Wais.Api.Models;
 
 [Table("categories")]
-[Index(nameof(Name), IsUnique = true)]
 public sealed class Category
 {
     [Column("id")] public int Id { get; set; }
+    [Column("user_id")] public required string UserId { get; set; }
     [Column("name"), MaxLength(50)] public required string Name { get; set; }
 }
