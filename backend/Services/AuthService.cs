@@ -52,8 +52,9 @@ public sealed class AuthService(AppDb db, IPasswordHasher<AppUser> hasher) : IAu
 
         if (result == PasswordVerificationResult.SuccessRehashNeeded)
         {
-            user.PasswordHash = hasher.HashPassword(user, request.Password);
-            await db.SaveChangesAsync(token);
+            var upgradedHash = hasher.HashPassword(user, request.Password);
+            await db.Users.Where(u => u.Id == user.Id && u.PasswordHash == user.PasswordHash)
+                .ExecuteUpdateAsync(set => set.SetProperty(u => u.PasswordHash, upgradedHash), token);
         }
         return user;
     }

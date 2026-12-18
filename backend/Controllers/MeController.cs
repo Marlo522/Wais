@@ -48,7 +48,10 @@ public sealed class MeController(AppDb db, IPasswordHasher<AppUser> hasher) : Co
         user.Email = request.Email.Trim();
         user.NormalizedEmail = user.Email.ToUpperInvariant();
         if (request.NewPassword is not null)
+        {
             user.PasswordHash = hasher.HashPassword(user, request.NewPassword);
+            user.SessionVersion++;
+        }
         try
         {
             await db.SaveChangesAsync(token);
